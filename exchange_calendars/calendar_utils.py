@@ -67,6 +67,8 @@ from .exchange_calendar_xtse import XTSEExchangeCalendar
 from .exchange_calendar_xwar import XWARExchangeCalendar
 from .exchange_calendar_xwbo import XWBOExchangeCalendar
 from .exchange_calendar_xzag import XZAGExchangeCalendar
+# Import the user-defined calendar
+from .exchange_calendar_userdata import USERDATAExchangeCalendar
 from .us_futures_calendar import QuantopianUSFuturesCalendar
 from .weekday_calendar import WeekdayCalendar
 
@@ -139,6 +141,9 @@ _default_calendar_factories = {
     "us_futures": QuantopianUSFuturesCalendar,
     "24/7": AlwaysOpenCalendar,
     "24/5": WeekdayCalendar,
+    
+    # User-defined calendar
+    "USER": USERDATAExchangeCalendar,
 }
 _default_calendar_aliases = {
     "NYSE": "XNYS",
@@ -172,6 +177,7 @@ _default_calendar_aliases = {
     "TASE": "XTAE",
     "BVB": "XBSE",
     "LUXSE": "XLUX",
+    'USERDATA' : 'USER'
 }
 
 default_calendar_names = sorted(_default_calendar_factories.keys())
